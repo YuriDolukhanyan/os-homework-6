@@ -1,0 +1,11 @@
+The compiler may insert padding bytes between structure fields to ensure
+that each variable starts at a properly aligned memory address.
+
+Larger data types must be aligned on addresses that are multiples of their size (for instance 4 or 8 bytes).
+
+When fields are arranged in an inefficient order
+(for example, starting with small types like char followed by larger ones like double),
+extra padding is added between them, which increases the total size of the struct.
+
+for the second struct_2 (char, double, int)
+1 byte (char) + 7 bytes (padding before double) + 8 bytes (double) + 4 bytes (int) + 4 bytes (end padding) = 24 bytes

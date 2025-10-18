@@ -1,0 +1,10 @@
+Now we have two structs: one with #pragma pack(1) and one without.
+Basically, #pragma pack tells the compiler not to add padding bytes between the fields.
+That is why the packed struct only takes 13 bytes (1 + 4 + 8), instead of the 16 bytes used by the normal struct.
+
+#pragma pack is a compiler directive that controls how the compiler aligns fields in a struct.
+Normally, the compiler adds padding bytes to ensure that each field starts at an address that
+matches its natural alignment, which improves CPU access speed but increases the struct’s size.
+Using #pragma pack(1) removes this padding and packs the fields tightly together, reducing the struct size.
+
+#pragma pack saves memory because it eliminates padding, but it comes at a cost: memory access can be slower, and some CPUs may have issues with unaligned memory access

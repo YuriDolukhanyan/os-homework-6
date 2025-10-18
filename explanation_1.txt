@@ -1,0 +1,11 @@
+We can observe that each address has its own place in memory.
+We can see that only the last 2 digits or characters differ in the resulting address.
+This can be explained in this way:
+
+We should consider HEX value of the last part, i.e.:
+for int: it should be divisible by 4
+for char: does not follow a strict rule, they can be placed anywhere
+for double: it should be divisible by 8
+for short: it should be divisible by 2
+
+This is because different types are aligned on differently sized boundaries.
